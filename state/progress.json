@@ -1,7 +1,9 @@
 {
   "current_index": 20,
-  "step": 1,
-  "covered": [],
+  "step": 2,
+  "covered": [
+    "BFS（廣度優先走訪）用佇列加 visited 由近到遠一層層走完整張圖，且 visited 要在入列時就標記；可用來解最少步數與可達性問題，時間 O(V+E)。"
+  ],
   "completed_topics": [
     {
       "topic": "Big-O 複雜度：怎麼估一段程式的快慢",
