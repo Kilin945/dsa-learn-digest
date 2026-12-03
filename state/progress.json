@@ -1,8 +1,9 @@
 {
   "current_index": 20,
-  "step": 2,
+  "step": 3,
   "covered": [
-    "BFS（廣度優先走訪）用佇列加 visited 由近到遠一層層走完整張圖，且 visited 要在入列時就標記；可用來解最少步數與可達性問題，時間 O(V+E)。"
+    "BFS（廣度優先走訪）用佇列加 visited 由近到遠一層層走完整張圖，且 visited 要在入列時就標記；可用來解最少步數與可達性問題，時間 O(V+E)。",
+    "DFS（深度優先走訪）用遞迴加 visited，一條路走到底、無路可走再回溯，時間 O(V+E)、空間 O(V)，不保證最短路徑，且層級過深要小心 StackOverflow。"
   ],
   "completed_topics": [
     {
