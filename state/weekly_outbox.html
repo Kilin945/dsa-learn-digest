@@ -1,66 +1,76 @@
-<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;background:#f2f6e8;padding:16px;color:#333;line-height:1.7;font-size:15px;">
+<div style="max-width:680px;margin:0 auto;font-family:-apple-system,'Segoe UI','Noto Sans TC',sans-serif;color:#333;line-height:1.7;font-size:15px;">
 
-<div style="border-left:6px solid #88a83f;padding:6px 12px;margin-bottom:16px;font-size:18px;font-weight:bold;color:#6e8c28;">📗 每週回顧 · DSA · 2026-12-04</div>
-
-<div style="background:#ffffff;border-radius:10px;padding:14px 16px;margin-bottom:14px;">
-<p style="margin:0;">這週我們學了兩個主題：<b>圖的表示法</b>（11/28–12/01，電腦要怎麼把「點與點之間的連線」存起來）和<b>圖的走訪</b>（12/02–12/04，怎麼把整張圖逛一遍）。下面 7 題請先自己想，再翻到信末對答案。前 4 題不用寫程式，後 3 題偏工程師。</p>
-<p style="margin:8px 0 0 0;color:#666;font-size:13px;">名詞小抄：<b>圖</b>＝一堆「點」（頂點）加上點與點之間的「線」（邊）；<b>n</b>＝頂點數；<b>m</b>＝邊數；<b>O(…)</b>＝工作量隨資料變大的成長速度，括號內越大越慢。</p>
+<div style="background:#fdeef0;border-left:6px solid #e0738a;padding:12px 16px;border-radius:8px;margin-bottom:16px;">
+<span style="font-size:17px;font-weight:bold;color:#d83a5e;">📗 每週回顧 · DSA · 2026-12-11</span>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:14px 16px;margin-bottom:14px;">
-<div style="font-weight:bold;color:#6e8c28;margin-bottom:8px;">🧠 概念與應用題（不用寫程式）</div>
-
-<p style="margin:0 0 12px 0;"><b>Q1.</b> 某社群 App 有 100 萬個使用者，但每個人平均只有 200 個好友。要把「誰跟誰是好友」存起來，你會選<b>鄰接矩陣</b>（n×n 的大表格，格子記有沒有連線）還是<b>鄰接表</b>（每個人一張自己的好友名單）？選錯會發生什麼事？</p>
-
-<p style="margin:0 0 12px 0;"><b>Q2.</b> 同事問你：「我們要做『最少轉幾次車能到站』的功能，該用 BFS 還是 DFS？」請用一句話回答，並說明為什麼另一個不適合。（BFS＝廣度優先，由近到遠一層層走；DFS＝深度優先，一條路走到底再回頭。）</p>
-
-<p style="margin:0 0 12px 0;"><b>Q3.</b> 老闆想知道：「我們的公司內部群組，彼此有聯絡的人總共分成幾個『圈子』？」這個問題對應到這週學的哪個概念？用白話說做法的大概流程。</p>
-
-<p style="margin:0 0 12px 0;"><b>Q4.</b> 一個「單向關注」的社群（A 關注 B，B 不一定關注 A）和「雙向好友」的社群，在存邊的時候有什麼差別？如果想問「誰沒有被任何人關注」，用鄰接表存會遇到什麼麻煩？</p>
+<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:16px;">
+<p style="margin:0 0 8px 0;">這週我們都在學「圖的走訪」：把一張地圖（例如由陸地「1」和海水「0」組成的方格）一格一格走過去，找出島嶼、算面積、算距離。下面 7 題請先自己想，再往下看解答。前 4 題偏概念與應用（不用寫程式也答得出來），後 3 題偏實作與複雜度。</p>
+<p style="margin:0;font-size:13px;color:#666;">名詞小抄：<b>DFS</b>（深度優先搜尋）＝一條路走到底，走不下去再退回來換路；<b>BFS</b>（廣度優先搜尋）＝像水波一圈一圈往外擴；<b>佇列（queue）</b>＝先進先出的排隊隊伍；<b>visited</b>＝「走過了」的記錄表，避免重複走；<b>O(m·n)</b>＝工作量大致跟地圖格數（m 列 × n 行）成正比，格子越多就越慢，但是等比例變慢。</p>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:14px 16px;margin-bottom:14px;">
-<div style="font-weight:bold;color:#6e8c28;margin-bottom:8px;">🛠 實作與複雜度題（工程師向）</div>
-
-<p style="margin:0 0 12px 0;"><b>Q5.</b> 填空：用鄰接矩陣走訪整張圖是 O(____)，用鄰接表是 O(____)。另外，「刪掉一個頂點」在兩種存法各要多少時間？</p>
-
-<p style="margin:0 0 12px 0;"><b>Q6.</b> BFS 的 visited（記錄「已經來過」的標記）為什麼要在「放進佇列」時就標記，而不是等「從佇列取出」時才標？若晚標，可能出什麼問題？</p>
-
-<p style="margin:0 0 12px 0;"><b>Q7.</b> 看這段「島嶼數量」的架構（網格中 '1'＝陸地、'0'＝海）：</p>
-<pre style="background:#f6f8ee;border-radius:6px;padding:10px;font-size:13px;overflow-x:auto;margin:0 0 8px 0;">count = 0
-for r in 0..rows-1:
-  for c in 0..cols-1:
-    if grid[r][c] == '1':
-      count++
-      dfs(r, c)   // 把整塊連在一起的 '1' 都改成 '0'（標記已走過）</pre>
-<p style="margin:0;">(a) 對下面網格，count 最後是多少？(b) 時間複雜度為什麼是 O(m·n)，而不是 O(m·n) 乘上 DFS 的成本？(c) 若整片網格都是陸地且很大，DFS 用遞迴有什麼風險？</p>
-<pre style="background:#f6f8ee;border-radius:6px;padding:10px;font-size:13px;margin:8px 0 0 0;">1 1 0 0
-1 0 0 1
-0 0 1 1
-1 0 0 0</pre>
+<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
+<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q1（概念與應用）</p>
+<p style="margin:0;">一個果園裡有好幾顆橘子同時開始腐爛，腐爛會每天擴散到上下左右相鄰的好橘子。你想知道「每顆橘子最快第幾天被感染」。為什麼要把「所有一開始就腐爛的橘子」一起當起點同時出發，而不是一顆一顆分開算？用「水波」來比喻說說看。</p>
 </div>
 
-<div style="border-top:2px dashed #88a83f;margin:20px 0 12px 0;text-align:center;color:#6e8c28;font-weight:bold;padding-top:10px;">—— 解答 ——</div>
-
-<div style="background:#ffffff;border-radius:10px;padding:14px 16px;margin-bottom:14px;">
-<p style="margin:0 0 10px 0;"><b>A1.</b> 選<b>鄰接表</b>。這種邊很少的圖叫「稀疏圖」。矩陣要 100 萬 × 100 萬 ＝ 1 兆格，絕大多數都是空的，記憶體會爆；鄰接表只存真正存在的好友，空間約 O(n+m)，用多少存多少。</p>
-
-<p style="margin:0 0 10px 0;"><b>A2.</b> 用 <b>BFS</b>。BFS 由近到遠一層層擴，第一次碰到目的地時走的步數就是最少的。DFS 是一路走到底，先找到的路不保證最短，可能繞了遠路。</p>
-
-<p style="margin:0 0 10px 0;"><b>A3.</b> 對應<b>連通塊</b>（圖中彼此走得到的一群點）。做法：把每個人當頂點、有聯絡當邊；從頭到尾逐一檢查每個人，遇到「還沒被走過」的人，就代表發現新圈子，圈子數 +1，然後用 DFS（或 BFS）把這個圈子裡所有人標成「已走過」，之後就不會重複算。最後的計數就是答案。</p>
-
-<p style="margin:0 0 10px 0;"><b>A4.</b> <b>雙向（無向）</b>一條邊要記兩次（矩陣填對稱兩格、鄰接表兩邊的名單各加一筆）；<b>單向（有向）</b>只記一次。問「沒人關注的人」就是找<b>入度為 0</b>（被指向的次數為 0）的人，但鄰接表每人名單記的是「他關注誰」，沒有現成的「誰關注他」，要把整張表掃一遍去數，不能直接查。</p>
-
-<p style="margin:0 0 10px 0;"><b>A5.</b> 矩陣 <b>O(n²)</b>（要把整張表每格看一遍）；鄰接表 <b>O(n+m)</b>。刪頂點：矩陣 <b>O(n²)</b>（要重整整張表），鄰接表 <b>O(n+m)</b>（要把別人名單裡指向它的記錄清掉）。</p>
-
-<p style="margin:0 0 10px 0;"><b>A6.</b> 因為同一個點可能被好幾個鄰居在「還沒輪到它出列」之前各自看到，若等出列才標，就會被重複放進佇列好幾次，浪費時間，最壞情況重複處理很多次、效率退化。入列就標記，每個點只會進佇列一次，才能維持 O(V+E)。</p>
-
-<p style="margin:0 0 4px 0;"><b>A7.</b></p>
-<p style="margin:0 0 4px 0;">(a) <b>count = 4</b>。左上 3 格相連（(0,0)(0,1)(1,0)）算 1 座；右邊 (1,3)(2,3)(2,2) 相連算 1 座；左下 (3,0) 單獨 1 座；共 3 座——請再數一次：(0,0)(0,1)(1,0)＝1；(1,3)(2,3)(2,2)＝2；(3,0)＝3。所以正確答案是 <b>3</b>。（以這個為準。）</p>
-<p style="margin:0 0 4px 0;">(b) 因為每格最多被 DFS 走過一次（走過就改成 '0'，不會再進去），所有 DFS 加起來總共只摸每格常數次，外層迴圈掃 m·n 格，合計 O(m·n)。</p>
-<p style="margin:0;">(c) 遞迴深度可能接近 m·n，呼叫堆疊（call stack，記錄「現在走到哪、等一下要回哪」的記憶體）過深會 StackOverflow；解法是改用 BFS 或自己用堆疊（stack）寫成迴圈版。</p>
+<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
+<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q2（概念與應用）</p>
+<p style="margin:0;">一張地圖上有些區域（O）想知道「有沒有被四周的牆（X）完全圍住」。直接從每個 O 出發去找「能不能走到地圖邊緣」很繁瑣。這週教的「反向思考」是怎麼換個方向來做的？為什麼換方向後比較簡單？</p>
 </div>
 
-<div style="text-align:center;color:#6e8c28;font-size:13px;margin-top:10px;">答對幾題都沒關係，關鍵是「不看信自己先想」這一步 🌱 下週見！</div>
+<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
+<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q3（概念與應用）</p>
+<p style="margin:0;">水要「同時」流得到太平洋和大西洋的格子才算符合條件。這週的做法是：從兩個海洋各自的岸邊反著往內陸找，各找一次，最後取「交集」（兩邊都找得到的格子）。為什麼兩次搜尋不能共用同一張「走過了」記錄表？共用會發生什麼事？</p>
+</div>
+
+<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
+<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q4（概念與應用）</p>
+<p style="margin:0;">你要幫朋友「複製」一張社群好友關係圖，裡面有人互相認識（A 認識 B、B 也認識 A，形成一個圈）。複製時為什麼一定要有一本「舊的人 → 新的副本」對照簿？如果沒有這本簿子，遇到互相認識的人會發生什麼事？</p>
+</div>
+
+<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
+<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q5（實作與複雜度）</p>
+<p style="margin:0;">算「島嶼最大面積」時，DFS 每一格回傳「1 + 四個方向回傳值的總和」，越界、海、走過的格子回傳 0。(a) 為什麼要把走過的格子也回傳 0？(b) 整張 m×n 的地圖，時間複雜度是多少？為什麼每格只會被「實際計算」一次？</p>
+</div>
+
+<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
+<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q6（實作與複雜度）</p>
+<p style="margin:0;">數「子島嶼」時，每格的 DFS 回傳「布林值」（true／false），用 AND（且：兩邊都 true 才是 true）合併四個方向。寫成下面這樣有什麼 bug？該怎麼修？</p>
+<pre style="background:#fff;border-radius:6px;padding:10px;font-size:13px;overflow-x:auto;margin:8px 0 0 0;">boolean dfs(int r, int c) {
+    if (越界 || 是海) return true;
+    if (走過) return true;   // 簡化示意
+    標記走過;
+    return dfs(r+1,c) &amp;&amp; dfs(r-1,c) &amp;&amp; dfs(r,c+1) &amp;&amp; dfs(r,c-1);
+}</pre>
+</div>
+
+<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:16px;">
+<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q7（實作與複雜度）</p>
+<p style="margin:0;">「最短橋梁」要連接兩座島。(a) 先用 DFS 把第一座島的每一格標記並放進佇列，之後做 BFS 一層一層外擴。請說明「層數」為什麼剛好等於橋的長度（要填幾格海）。(b) 在 n×n 的地圖中，整體時間複雜度為何是 O(n²)？<br>
+再補一小題：Clone Graph 的 DFS 裡，下面兩行順序能不能對調？<br>
+<code style="background:#fff;padding:2px 6px;border-radius:4px;">map.put(node, copy);</code> 與 <code style="background:#fff;padding:2px 6px;border-radius:4px;">for (鄰居 : node.neighbors) copy.neighbors.add(dfs(鄰居));</code></p>
+</div>
+
+<div style="text-align:center;color:#d83a5e;font-weight:bold;margin:20px 0 12px 0;">—— 解答 ——</div>
+
+<div style="background:#fdeef0;border-radius:10px;padding:16px;font-size:14px;">
+<p style="margin:0 0 10px 0;"><b>A1：</b>一顆一顆分開算，每顆橘子的結果還要再互相比較「誰比較近」，很麻煩。把所有起點一開始就一起放進佇列，就像在好幾個地方同時丟石頭進水池，水波同時往外擴；每個格子「第一次被水波碰到」的那一圈，就是離它最近的起點傳來的，所以一次搜尋就得到每格的最短時間。每擴一圈（整層處理完）就代表過了 1 天。這叫「多源 BFS」，時間 O(V+E)（V＝格子數、E＝相鄰關係數）。</p>
+
+<p style="margin:0 0 10px 0;"><b>A2：</b>改成從「地圖邊緣的 O」出發，把能走到的 O 全部先標成 #（表示「逃得出去的」）。因為邊緣的 O 一定不會被圍住，和它相連的 O 也一定不會。剩下沒被標到的 O 就是被圍住的，把它改成 X，最後 # 還原成 O。這樣只需從邊緣開始跑一遍，不必對每個 O 各自去探路。時間 O(m·n)。</p>
+
+<p style="margin:0 0 10px 0;"><b>A3：</b>兩次搜尋各自回答不同的問題：「能不能流到太平洋」和「能不能流到大西洋」。如果共用同一張記錄表，第一次搜尋標記過的格子，第二次會被當成「走過了」直接跳過，第二個海洋就走不到這些格子，結果漏掉、交集變小甚至是空的。所以各用一張獨立的 visited，最後再取交集。</p>
+
+<p style="margin:0 0 10px 0;"><b>A4：</b>對照簿同時扮演兩個角色：(1) 判斷「這個人我複製過了沒」；(2) 如果複製過，直接取回那個副本，不重做。沒有它，A 的朋友有 B，複製 B 時發現 B 的朋友有 A，又去複製 A，A 又去複製 B……形成無限循環（程式會一直遞迴到當掉），而且就算不當掉，同一個人也會被複製出好幾份，結構就錯了。</p>
+
+<p style="margin:0 0 10px 0;"><b>A5：</b>(a) 走過的格子若再被走到又算一次，面積會重複計算，也會造成無限來回。回傳 0 等於「這格已經算過，不再貢獻面積」。(b) O(m·n)。每格只會在第一次到訪時「真正展開計算」（標記走過後就不會再展開），之後再被碰到只做一次 O(1) 的檢查即回傳 0；每格最多被鄰居碰到 4 次，所以總工作量跟格數成正比。</p>
+
+<p style="margin:0 0 10px 0;"><b>A6：</b>bug 在「短路」：<code>&amp;&amp;</code> 遇到第一個 false 就不會再執行後面的 dfs，剩下的方向就沒被走到、也沒標記，之後這些格子會被當成另一座新島重複判斷，結果錯誤。修法：先把四個方向各自的結果存進變數（全部都走完），再用 AND 合併，例如 <code>boolean a = dfs(r+1,c); boolean b = dfs(r-1,c); boolean d = dfs(r,c+1); boolean e = dfs(r,c-1); return a &amp;&amp; b &amp;&amp; d &amp;&amp; e;</code>。</p>
+
+<p style="margin:0;"><b>A7：</b>(a) 起點是整座第一島，BFS 第 1 層是島邊緣外的那一圈海格，第 2 層是再外一圈……第一次碰到第二座島時，前面走過的每一層都是一格要填的海，所以層數（碰到前走過的層數）就是最少要填的格數＝橋長。(b) DFS 標記島嶼最多走遍全部 n² 格一次，BFS 每格最多進佇列一次，兩段加起來是 O(n²)。<br>
+補充題：<b>不能對調。</b>必須「先 put 登記、再遞迴鄰居」。若先遞迴鄰居，鄰居繞一圈又回到這個節點時，對照簿裡還查不到它，就會再複製一次、再遞迴，形成無限遞迴。先登記，繞回來時查表就能直接拿到副本並停止。時間 O(V+E)。</p>
+</div>
+
+<p style="text-align:center;color:#888;font-size:12px;margin-top:16px;">這週你們已經走完圖的走訪的核心套路，週末前再回頭看一次錯的題目，記憶會更牢 🌸</p>
 
 </div>
