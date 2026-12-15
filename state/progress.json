@@ -1,6 +1,6 @@
 {
   "current_index": 20,
-  "step": 14,
+  "step": 15,
   "covered": [
     "BFS（廣度優先走訪）用佇列加 visited 由近到遠一層層走完整張圖，且 visited 要在入列時就標記；可用來解最少步數與可達性問題，時間 O(V+E)。",
     "DFS（深度優先走訪）用遞迴加 visited，一條路走到底、無路可走再回溯，時間 O(V+E)、空間 O(V)，不保證最短路徑，且層級過深要小心 StackOverflow。",
@@ -14,7 +14,8 @@
     "複製有環的圖（Clone Graph）時，把 DFS 的 visited 升級成 Map（舊節點→新副本），查表同時判斷來過沒與取回副本，且必須先 put 登記再遞迴鄰居，否則遇到環會無限遞迴，時間 O(V+E)。",
     "有向圖判環要用三種狀態（0 沒走過、1 走訪中、2 已完成）的 DFS：往前走撞到走訪中的點才是環，撞到已完成的點只是匯合；例如課程表 Course Schedule，時間 O(V+E)。",
     "拓撲排序用 Kahn 演算法：算每個點的入度，把入度為 0 的點放進佇列，彈出後把鄰居入度減 1、減到 0 就入列；結果數少於頂點數代表有環，時間 O(V+E)，例如 Course Schedule II。",
-    "二分圖判斷：用 BFS 兩色著色，起點塗紅、鄰居塗相反色，color 陣列取代 visited；撞到已上色且同色的鄰居就不是二分圖（例如奇環），不連通的圖要每個起點都跑，時間 O(V+E)，例如 Is Graph Bipartite。"
+    "二分圖判斷：用 BFS 兩色著色，起點塗紅、鄰居塗相反色，color 陣列取代 visited；撞到已上色且同色的鄰居就不是二分圖（例如奇環），不連通的圖要每個起點都跑，時間 O(V+E)，例如 Is Graph Bipartite。",
+    "並查集（Union-Find）：每群用一個根當代表，parent 陣列記直屬上司，find 找根（加路徑壓縮）、union 合併兩個根；兩點 find 結果相同就是同群，邊陸續加入時若兩端已同群就代表成環（例如 Redundant Connection），近乎 O(n)。"
   ],
   "completed_topics": [
     {
