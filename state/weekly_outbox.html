@@ -1,76 +1,72 @@
 <div style="max-width:680px;margin:0 auto;font-family:-apple-system,'Segoe UI','Noto Sans TC',sans-serif;color:#333;line-height:1.7;font-size:15px;">
 
-<div style="background:#fdeef0;border-left:6px solid #e0738a;padding:12px 16px;border-radius:8px;margin-bottom:16px;">
-<span style="font-size:17px;font-weight:bold;color:#d83a5e;">📗 每週回顧 · DSA · 2026-12-11</span>
+<div style="border-left:6px solid #8a6bd8;padding:8px 14px;background:#f1ecfb;border-radius:6px;margin-bottom:18px;">
+<span style="font-size:17px;font-weight:bold;color:#6b3bf6;">📗 每週回顧 · DSA · 2026-12-18</span>
 </div>
 
-<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:16px;">
-<p style="margin:0 0 8px 0;">這週我們都在學「圖的走訪」：把一張地圖（例如由陸地「1」和海水「0」組成的方格）一格一格走過去，找出島嶼、算面積、算距離。下面 7 題請先自己想，再往下看解答。前 4 題偏概念與應用（不用寫程式也答得出來），後 3 題偏實作與複雜度。</p>
-<p style="margin:0;font-size:13px;color:#666;">名詞小抄：<b>DFS</b>（深度優先搜尋）＝一條路走到底，走不下去再退回來換路；<b>BFS</b>（廣度優先搜尋）＝像水波一圈一圈往外擴；<b>佇列（queue）</b>＝先進先出的排隊隊伍；<b>visited</b>＝「走過了」的記錄表，避免重複走；<b>O(m·n)</b>＝工作量大致跟地圖格數（m 列 × n 行）成正比，格子越多就越慢，但是等比例變慢。</p>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+<p style="margin:0 0 6px 0;">這週的主題是<b>圖（Graph）</b>：用「點」代表東西、用「線（邊）」代表關係的資料結構，例如城市與道路、課程與先修關係。走訪（Traversal）就是把圖裡的點一個個拜訪過一遍。<b>DFS</b>（深度優先搜尋）是一條路走到底再退回來；<b>BFS</b>（廣度優先搜尋）是一圈一圈往外擴。</p>
+<p style="margin:0;">先自己想一想、不要偷看信末解答，答錯也沒關係，回想的過程本身就是在加深記憶。</p>
 </div>
 
-<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
-<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q1（概念與應用）</p>
-<p style="margin:0;">一個果園裡有好幾顆橘子同時開始腐爛，腐爛會每天擴散到上下左右相鄰的好橘子。你想知道「每顆橘子最快第幾天被感染」。為什麼要把「所有一開始就腐爛的橘子」一起當起點同時出發，而不是一顆一顆分開算？用「水波」來比喻說說看。</p>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#6b3bf6;">Q1（概念與應用）</p>
+<p style="margin:0;">公司有一批專案任務，其中有些任務必須等另一個任務做完才能開始（例如「設計」要在「開發」之前）。你想排出一個可行的執行順序，卻發現怎麼排都排不出來。請問：這代表任務之間的先後關係出了什麼問題？你會用本週學過的哪種做法來排順序、並且順便發現這個問題？</p>
 </div>
 
-<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
-<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q2（概念與應用）</p>
-<p style="margin:0;">一張地圖上有些區域（O）想知道「有沒有被四周的牆（X）完全圍住」。直接從每個 O 出發去找「能不能走到地圖邊緣」很繁瑣。這週教的「反向思考」是怎麼換個方向來做的？為什麼換方向後比較簡單？</p>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#6b3bf6;">Q2（概念與應用）</p>
+<p style="margin:0;">一個交友 App 想把使用者分成兩個陣營，且「互相認識的人一定要分在不同陣營」。有一天系統發現怎麼分都分不成。請問：這種「只能分成兩邊、且有關係的人必在不同邊」的圖叫什麼？哪一種關係結構（例如三個人互相認識）會讓它一定分不成？</p>
 </div>
 
-<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
-<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q3（概念與應用）</p>
-<p style="margin:0;">水要「同時」流得到太平洋和大西洋的格子才算符合條件。這週的做法是：從兩個海洋各自的岸邊反著往內陸找，各找一次，最後取「交集」（兩邊都找得到的格子）。為什麼兩次搜尋不能共用同一張「走過了」記錄表？共用會發生什麼事？</p>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#6b3bf6;">Q3（概念與應用）</p>
+<p style="margin:0;">社群網站要判斷「兩個人是不是在同一個朋友圈」，而且朋友關係會不斷新增。本週學的哪個工具最適合？它用什麼方式表示「同一群」？再加上一條新朋友關係時，要怎麼知道這條線其實是多餘的（會讓朋友圈形成一個封閉的圈）？</p>
 </div>
 
-<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
-<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q4（概念與應用）</p>
-<p style="margin:0;">你要幫朋友「複製」一張社群好友關係圖，裡面有人互相認識（A 認識 B、B 也認識 A，形成一個圈）。複製時為什麼一定要有一本「舊的人 → 新的副本」對照簿？如果沒有這本簿子，遇到互相認識的人會發生什麼事？</p>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#6b3bf6;">Q4（概念與應用）</p>
+<p style="margin:0;">密碼鎖有 4 個轉輪，每次只能轉動其中一個轉輪一格，要找出從 0000 轉到目標密碼「最少要轉幾下」，而你並沒有事先畫好一張圖。請問：為什麼這個問題仍然可以當成「圖」來解？選 BFS 而不是 DFS 的理由是什麼？如果忘記記錄「已經試過的組合」，會發生什麼事？</p>
 </div>
 
-<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
-<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q5（實作與複雜度）</p>
-<p style="margin:0;">算「島嶼最大面積」時，DFS 每一格回傳「1 + 四個方向回傳值的總和」，越界、海、走過的格子回傳 0。(a) 為什麼要把走過的格子也回傳 0？(b) 整張 m×n 的地圖，時間複雜度是多少？為什麼每格只會被「實際計算」一次？</p>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#6b3bf6;">Q5（概念與應用）</p>
+<p style="margin:0;">倉庫機器人要在一張方格地圖上，從左上角走到右下角，每步可以往八個方向（含斜角）走一格，障礙物不能穿越，要算出「最少走幾格」。為什麼用 BFS 第一次碰到終點時就能確定是最短？而且答案算的是「走過幾個格子」，所以只有起點一格時答案是多少？</p>
 </div>
 
-<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:12px;">
-<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q6（實作與複雜度）</p>
-<p style="margin:0;">數「子島嶼」時，每格的 DFS 回傳「布林值」（true／false），用 AND（且：兩邊都 true 才是 true）合併四個方向。寫成下面這樣有什麼 bug？該怎麼修？</p>
-<pre style="background:#fff;border-radius:6px;padding:10px;font-size:13px;overflow-x:auto;margin:8px 0 0 0;">boolean dfs(int r, int c) {
-    if (越界 || 是海) return true;
-    if (走過) return true;   // 簡化示意
-    標記走過;
-    return dfs(r+1,c) &amp;&amp; dfs(r-1,c) &amp;&amp; dfs(r,c+1) &amp;&amp; dfs(r,c-1);
-}</pre>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#6b3bf6;">Q6（實作與複雜度）</p>
+<p style="margin:0;">有向圖用 DFS 判環時，每個點有三種狀態：0 沒走過、1 走訪中、2 已完成。請問：為什麼只用「走過／沒走過」兩種狀態會誤判？舉例：圖有邊 A→B、A→C、B→C，沒有環，兩種狀態的寫法會在哪一步誤報？三狀態寫法怎麼避開？</p>
 </div>
 
-<div style="background:#fdeef0;border-radius:10px;padding:16px;margin-bottom:16px;">
-<p style="margin:0 0 6px 0;font-weight:bold;color:#d83a5e;">Q7（實作與複雜度）</p>
-<p style="margin:0;">「最短橋梁」要連接兩座島。(a) 先用 DFS 把第一座島的每一格標記並放進佇列，之後做 BFS 一層一層外擴。請說明「層數」為什麼剛好等於橋的長度（要填幾格海）。(b) 在 n×n 的地圖中，整體時間複雜度為何是 O(n²)？<br>
-再補一小題：Clone Graph 的 DFS 裡，下面兩行順序能不能對調？<br>
-<code style="background:#fff;padding:2px 6px;border-radius:4px;">map.put(node, copy);</code> 與 <code style="background:#fff;padding:2px 6px;border-radius:4px;">for (鄰居 : node.neighbors) copy.neighbors.add(dfs(鄰居));</code></p>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#6b3bf6;">Q7（實作與複雜度）</p>
+<p style="margin:0;">Kahn 演算法：頂點 0~3，邊為 0→1、0→2、1→3、2→3。(a) 每個點的入度（有幾條邊指進來）是多少？(b) 依序彈出的順序（鄰居按編號小到大）是什麼？(c) 若再加一條 3→0，結果會怎樣、怎麼從結果看出來？</p>
 </div>
 
-<div style="text-align:center;color:#d83a5e;font-weight:bold;margin:20px 0 12px 0;">—— 解答 ——</div>
-
-<div style="background:#fdeef0;border-radius:10px;padding:16px;font-size:14px;">
-<p style="margin:0 0 10px 0;"><b>A1：</b>一顆一顆分開算，每顆橘子的結果還要再互相比較「誰比較近」，很麻煩。把所有起點一開始就一起放進佇列，就像在好幾個地方同時丟石頭進水池，水波同時往外擴；每個格子「第一次被水波碰到」的那一圈，就是離它最近的起點傳來的，所以一次搜尋就得到每格的最短時間。每擴一圈（整層處理完）就代表過了 1 天。這叫「多源 BFS」，時間 O(V+E)（V＝格子數、E＝相鄰關係數）。</p>
-
-<p style="margin:0 0 10px 0;"><b>A2：</b>改成從「地圖邊緣的 O」出發，把能走到的 O 全部先標成 #（表示「逃得出去的」）。因為邊緣的 O 一定不會被圍住，和它相連的 O 也一定不會。剩下沒被標到的 O 就是被圍住的，把它改成 X，最後 # 還原成 O。這樣只需從邊緣開始跑一遍，不必對每個 O 各自去探路。時間 O(m·n)。</p>
-
-<p style="margin:0 0 10px 0;"><b>A3：</b>兩次搜尋各自回答不同的問題：「能不能流到太平洋」和「能不能流到大西洋」。如果共用同一張記錄表，第一次搜尋標記過的格子，第二次會被當成「走過了」直接跳過，第二個海洋就走不到這些格子，結果漏掉、交集變小甚至是空的。所以各用一張獨立的 visited，最後再取交集。</p>
-
-<p style="margin:0 0 10px 0;"><b>A4：</b>對照簿同時扮演兩個角色：(1) 判斷「這個人我複製過了沒」；(2) 如果複製過，直接取回那個副本，不重做。沒有它，A 的朋友有 B，複製 B 時發現 B 的朋友有 A，又去複製 A，A 又去複製 B……形成無限循環（程式會一直遞迴到當掉），而且就算不當掉，同一個人也會被複製出好幾份，結構就錯了。</p>
-
-<p style="margin:0 0 10px 0;"><b>A5：</b>(a) 走過的格子若再被走到又算一次，面積會重複計算，也會造成無限來回。回傳 0 等於「這格已經算過，不再貢獻面積」。(b) O(m·n)。每格只會在第一次到訪時「真正展開計算」（標記走過後就不會再展開），之後再被碰到只做一次 O(1) 的檢查即回傳 0；每格最多被鄰居碰到 4 次，所以總工作量跟格數成正比。</p>
-
-<p style="margin:0 0 10px 0;"><b>A6：</b>bug 在「短路」：<code>&amp;&amp;</code> 遇到第一個 false 就不會再執行後面的 dfs，剩下的方向就沒被走到、也沒標記，之後這些格子會被當成另一座新島重複判斷，結果錯誤。修法：先把四個方向各自的結果存進變數（全部都走完），再用 AND 合併，例如 <code>boolean a = dfs(r+1,c); boolean b = dfs(r-1,c); boolean d = dfs(r,c+1); boolean e = dfs(r,c-1); return a &amp;&amp; b &amp;&amp; d &amp;&amp; e;</code>。</p>
-
-<p style="margin:0;"><b>A7：</b>(a) 起點是整座第一島，BFS 第 1 層是島邊緣外的那一圈海格，第 2 層是再外一圈……第一次碰到第二座島時，前面走過的每一層都是一格要填的海，所以層數（碰到前走過的層數）就是最少要填的格數＝橋長。(b) DFS 標記島嶼最多走遍全部 n² 格一次，BFS 每格最多進佇列一次，兩段加起來是 O(n²)。<br>
-補充題：<b>不能對調。</b>必須「先 put 登記、再遞迴鄰居」。若先遞迴鄰居，鄰居繞一圈又回到這個節點時，對照簿裡還查不到它，就會再複製一次、再遞迴，形成無限遞迴。先登記，繞回來時查表就能直接拿到副本並停止。時間 O(V+E)。</p>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-bottom:16px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#6b3bf6;">Q8（實作與複雜度）</p>
+<p style="margin:0;">Evaluate Division：已知 a/b=2、b/c=3。(a) 圖要建哪幾條邊、權重各是多少？(b) DFS 算 a/c 時，回傳值怎麼一路乘出來、答案是多少？(c) 查詢 a/x（x 不存在）回傳 -1.0，為什麼中途遇到 -1.0 不能直接拿去乘？(d) 並查集（Union-Find）的 find 加了「路徑壓縮」，為什麼整體時間近乎 O(n)？請用一句話說明路徑壓縮在做什麼。</p>
 </div>
 
-<p style="text-align:center;color:#888;font-size:12px;margin-top:16px;">這週你們已經走完圖的走訪的核心套路，週末前再回頭看一次錯的題目，記憶會更牢 🌸</p>
+<div style="background:#f1ecfb;border-radius:10px;padding:16px 18px;margin-top:24px;">
+<p style="margin:0 0 10px 0;font-weight:bold;color:#6b3bf6;font-size:16px;">—— 解答 ——</p>
+
+<p style="margin:0 0 10px 0;"><b>Q1：</b>代表先後關係形成了「環」（A 等 B、B 等 C、C 又等 A，誰都無法先開始），這種圖稱為有環的有向圖。用<b>拓撲排序（Topological Sort）</b>：把「前面沒有任何前置條件」的任務先做，做完就解除後面任務的一個條件。Kahn 演算法最後若排出的任務數少於總任務數，就表示有環。</p>
+
+<p style="margin:0 0 10px 0;"><b>Q2：</b>叫<b>二分圖（Bipartite Graph）</b>。奇數長度的環（例如三個人互相認識的三角形）一定分不成：A 紅、B 藍、C 要與 A、B 都不同色，卻只有兩色可用。用 BFS 兩色著色，撞到「已上色且同色」的鄰居就判定不是二分圖。</p>
+
+<p style="margin:0 0 10px 0;"><b>Q3：</b><b>並查集（Union-Find）</b>。每一群有一個「根」當代表，兩人的根相同就是同一群。新增一條關係時，若兩端的根已經相同，代表原本就連得到，這條線會形成封閉的圈，就是多餘的（如 Redundant Connection）。</p>
+
+<p style="margin:0 0 10px 0;"><b>Q4：</b>把「每一種轉輪狀態」當成點，「轉一格」當成邊，鄰居可以臨時算出來，這叫<b>隱式圖</b>。BFS 一層一層擴，第一次到目標的層數就是最少步數；DFS 可能先繞遠路。沒記錄試過的組合，會在 0000→1000→0000 之間無限來回，程式永遠停不下來（或爆記憶體）。禁止的組合要預先放進 visited。</p>
+
+<p style="margin:0 0 10px 0;"><b>Q5：</b>BFS 是整層整層處理，第 k 層的格子都是「剛好走 k 步到得了」，所以最早碰到終點的那一層一定最短。計數的是格子數、起點算 1，所以起點就是終點（單一格）時答案是 1。</p>
+
+<p style="margin:0 0 10px 0;"><b>Q6：</b>從 A 先走到 B 再走到 C，C 完成後退回；接著 A 走向 C，若只有「走過」標記，會誤以為 C 在目前路徑上而報環。其實 C 已「完成」，只是兩條路匯合。三狀態中只有撞到狀態 1（走訪中，還在目前這條路徑上）才是環，撞到 2 只是匯合，直接略過。</p>
+
+<p style="margin:0 0 10px 0;"><b>Q7：</b>(a) 入度：0→0、1→1、2→1、3→2。(b) 先彈 0，把 1、2 入度減到 0 入列；彈 1 後 3 入度變 1；彈 2 後 3 入度變 0 入列；最後彈 3。順序 0,1,2,3。(c) 加 3→0 後 0 的入度變 1，沒有任何點入度為 0，佇列一開始就是空的，排出 0 個點，少於 4，代表有環。</p>
+
+<p style="margin:0 0 10px 0;"><b>Q8：</b>(a) a→b 權重 2、b→a 權重 1/2；b→c 權重 3、c→b 權重 1/3。(b) DFS 從 a 走到 b 乘 2，走到 c 再乘 3，回傳 2×3=6，所以 a/c=6。(c) -1.0 只是「找不到」的記號，不是真的數值；乘上去會得到錯的負數結果，所以遇到要先判斷、直接傳回 -1.0。(d) 路徑壓縮：find 往上找根的途中，順便讓沿路每個點直接指向根，之後再找就一步到位，樹幾乎變扁，所以平均每次操作近乎常數時間。</p>
+</div>
 
 </div>
