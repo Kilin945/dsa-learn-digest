@@ -1,6 +1,6 @@
 {
   "current_index": 20,
-  "step": 18,
+  "step": 19,
   "covered": [
     "BFS（廣度優先走訪）用佇列加 visited 由近到遠一層層走完整張圖，且 visited 要在入列時就標記；可用來解最少步數與可達性問題，時間 O(V+E)。",
     "DFS（深度優先走訪）用遞迴加 visited，一條路走到底、無路可走再回溯，時間 O(V+E)、空間 O(V)，不保證最短路徑，且層級過深要小心 StackOverflow。",
@@ -18,7 +18,8 @@
     "並查集（Union-Find）：每群用一個根當代表，parent 陣列記直屬上司，find 找根（加路徑壓縮）、union 合併兩個根；兩點 find 結果相同就是同群，邊陸續加入時若兩端已同群就代表成環（例如 Redundant Connection），近乎 O(n)。",
     "隱式圖 BFS：圖不必事先建好，把狀態當頂點、一步合法操作當邊，用函式算出鄰居，再用 BFS 加 visited（禁止狀態預先放入）求最少步數，時間與空間都跟狀態總數成正比，例如 Open the Lock。",
     "加權圖 DFS：邊帶權重時（例如除法關係 a/b=v，要建 a→b 權重 v 與 b→a 權重 1/v 兩條邊），讓 DFS 回傳從目前點走到目標的權重乘積，在回溯時乘上每一步權重，-1.0 代表找不到、不能拿去相乘，例如 Evaluate Division。",
-    "格子最短路用單源 BFS:格子是頂點、八方向走一步是邊,入列就標記(可原地標成 1),整層一起處理、每層 steps 加 1,第一次碰到終點的層數就是答案;計數的是格子數,起點算 1,例如 Shortest Path in Binary Matrix,時間 O(n²)。"
+    "格子最短路用單源 BFS:格子是頂點、八方向走一步是邊,入列就標記(可原地標成 1),整層一起處理、每層 steps 加 1,第一次碰到終點的層數就是答案;計數的是格子數,起點算 1,例如 Shortest Path in Binary Matrix,時間 O(n²)。",
+    "列舉所有路徑用 DFS 回溯：進入時 path.add、遞迴後 path.remove 撤銷，到終點時存 path 的複製品；DAG 不需 visited，例如 All Paths From Source to Target，時間 O(2ⁿ·n)。"
   ],
   "completed_topics": [
     {

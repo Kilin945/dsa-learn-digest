@@ -110,3 +110,4 @@
 {"date": "2026-12-16", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 15, "summary": "隱式圖 BFS：圖不必事先建好，把狀態當頂點、一步合法操作當邊，用函式算出鄰居，再用 BFS 加 visited（禁止狀態預先放入）求最少步數，時間與空間都跟狀態總數成正比，例如 Open the Lock。"}
 {"date": "2026-12-17", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 16, "summary": "加權圖 DFS：邊帶權重時（例如除法關係 a/b=v，要建 a→b 權重 v 與 b→a 權重 1/v 兩條邊），讓 DFS 回傳從目前點走到目標的權重乘積，在回溯時乘上每一步權重，-1.0 代表找不到、不能拿去相乘，例如 Evaluate Division。"}
 {"date": "2026-12-18", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 17, "summary": "格子最短路用單源 BFS:格子是頂點、八方向走一步是邊,入列就標記(可原地標成 1),整層一起處理、每層 steps 加 1,第一次碰到終點的層數就是答案;計數的是格子數,起點算 1,例如 Shortest Path in Binary Matrix,時間 O(n²)。"}
+{"date": "2026-12-19", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 18, "summary": "列舉所有路徑用 DFS 回溯：進入時 path.add、遞迴後 path.remove 撤銷，到終點時存 path 的複製品；DAG 不需 visited，例如 All Paths From Source to Target，時間 O(2ⁿ·n)。"}
