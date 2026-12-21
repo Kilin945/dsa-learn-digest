@@ -112,3 +112,4 @@
 {"date": "2026-12-18", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 17, "summary": "格子最短路用單源 BFS:格子是頂點、八方向走一步是邊,入列就標記(可原地標成 1),整層一起處理、每層 steps 加 1,第一次碰到終點的層數就是答案;計數的是格子數,起點算 1,例如 Shortest Path in Binary Matrix,時間 O(n²)。"}
 {"date": "2026-12-19", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 18, "summary": "列舉所有路徑用 DFS 回溯：進入時 path.add、遞迴後 path.remove 撤銷，到終點時存 path 的複製品；DAG 不需 visited，例如 All Paths From Source to Target，時間 O(2ⁿ·n)。"}
 {"date": "2026-12-20", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 19, "summary": "Dijkstra 最短路徑：邊帶非負權重時，把 BFS 的佇列換成優先佇列（最小距離先出），用 dist 陣列加鬆弛更新，彈出時距離即定案、過期紀錄直接跳過，時間 O(E log V)，例如 Network Delay Time；有負權重不能用。"}
+{"date": "2026-12-21", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 20, "summary": "Bellman-Ford：把所有邊鬆弛 V-1 輪（第 r 輪涵蓋最多 r 條邊的最短路徑），可處理負權重、第 V 輪還更新代表有負環，時間 O(V·E)；限制邊數時每輪要複製舊 dist，例如 Cheapest Flights Within K Stops。"}
