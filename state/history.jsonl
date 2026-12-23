@@ -114,3 +114,4 @@
 {"date": "2026-12-20", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 19, "summary": "Dijkstra 最短路徑：邊帶非負權重時，把 BFS 的佇列換成優先佇列（最小距離先出），用 dist 陣列加鬆弛更新，彈出時距離即定案、過期紀錄直接跳過，時間 O(E log V)，例如 Network Delay Time；有負權重不能用。"}
 {"date": "2026-12-21", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 20, "summary": "Bellman-Ford：把所有邊鬆弛 V-1 輪（第 r 輪涵蓋最多 r 條邊的最短路徑），可處理負權重、第 V 輪還更新代表有負環，時間 O(V·E)；限制邊數時每輪要複製舊 dist，例如 Cheapest Flights Within K Stops。"}
 {"date": "2026-12-22", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 21, "summary": "Floyd-Warshall：用三層迴圈（中繼點 k 必須在最外層）逐一開放中繼點，一次算出任兩點最短距離，時間 O(V³)、空間 O(V²)，可處理負權重；INF 要選相加不會溢位的值，例如 Find the City With the Smallest Number of Neighbors at a Threshold Distance。"}
+{"date": "2026-12-23", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 22, "summary": "最小生成樹用 Kruskal：把邊由小到大排序，用並查集擋掉會成環的邊，收滿 V-1 條就是連通所有點的最低總成本，時間 O(E log E)，注意它不等於最短路徑，例如 Min Cost to Connect All Points。"}
