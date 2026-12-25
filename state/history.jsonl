@@ -116,3 +116,4 @@
 {"date": "2026-12-22", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 21, "summary": "Floyd-Warshall：用三層迴圈（中繼點 k 必須在最外層）逐一開放中繼點，一次算出任兩點最短距離，時間 O(V³)、空間 O(V²)，可處理負權重；INF 要選相加不會溢位的值，例如 Find the City With the Smallest Number of Neighbors at a Threshold Distance。"}
 {"date": "2026-12-23", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 22, "summary": "最小生成樹用 Kruskal：把邊由小到大排序，用並查集擋掉會成環的邊，收滿 V-1 條就是連通所有點的最低總成本，時間 O(E log E)，注意它不等於最短路徑，例如 Min Cost to Connect All Points。"}
 {"date": "2026-12-24", "topic": "圖的走訪：DFS / BFS、連通塊與島嶼問題", "step": 23, "summary": "圖主題收尾：先定義什麼是點、什麼是邊，再依問題挑工具（連通用 DFS/BFS 或並查集、等成本最短用 BFS、非負權重用 Dijkstra、有負權重用 Bellman-Ford、任兩點用 Floyd-Warshall、最省全連通用 Kruskal、先後順序用拓撲排序），且二維陣列可能是鄰接矩陣而非網格，例如 Number of Provinces。"}
+{"date": "2026-12-25", "topic": "拓撲排序 Topological Sort：有依賴關係的排程", "step": 1, "summary": "拓撲排序是在有向圖中排出「每條依賴都由前指向後」的順序（可能不只一種），只有沒有環的 DAG 排得出來；暴力做法是一輪輪拿走沒有未完成先修的點，拿不光就代表有環（如 Course Schedule）。"}

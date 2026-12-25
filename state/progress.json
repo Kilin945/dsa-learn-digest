@@ -1,7 +1,9 @@
 {
   "current_index": 21,
-  "step": 1,
-  "covered": [],
+  "step": 2,
+  "covered": [
+    "拓撲排序是在有向圖中排出「每條依賴都由前指向後」的順序（可能不只一種），只有沒有環的 DAG 排得出來；暴力做法是一輪輪拿走沒有未完成先修的點，拿不光就代表有環（如 Course Schedule）。"
+  ],
   "completed_topics": [
     {
       "topic": "Big-O 複雜度：怎麼估一段程式的快慢",
