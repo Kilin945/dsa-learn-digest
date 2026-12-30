@@ -1,7 +1,9 @@
 {
   "current_index": 22,
-  "step": 1,
-  "covered": [],
+  "step": 2,
+  "covered": [
+    "無權圖（每條邊代價相同）用 BFS 由近到遠一圈一圈找，某點第一次被碰到時的步數就是最少步數；用 queue 處理順序，放進佇列時就標記看過，時間 O(V+E)。"
+  ],
   "completed_topics": [
     {
       "topic": "Big-O 複雜度：怎麼估一段程式的快慢",
