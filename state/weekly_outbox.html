@@ -1,167 +1,154 @@
-<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;font-size:16px;line-height:1.8;color:#333;">
+<div style="max-width:680px;margin:0 auto;padding:16px;font-family:-apple-system,'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;font-size:16px;line-height:1.75;color:#2f3b34;">
 
-<div style="background:#f9edf6;border-left:6px solid #c56bb0;border-radius:10px;padding:14px 18px;margin-bottom:18px;">
-<div style="font-size:20px;font-weight:bold;color:#b04b9b;">📗 每週回顧 · DSA · 2026-12-25</div>
-<div style="font-size:14px;color:#666;">DSA 是 Data Structures and Algorithms（資料結構與演算法）：研究資料怎麼擺，以及問題怎麼一步步解。</div>
+<div style="border-left:6px solid #4caf72;background:#ecf7ef;border-radius:10px;padding:14px 16px;margin-bottom:16px;">
+<div style="font-size:19px;font-weight:700;color:#1e9e57;">📗 每週回顧 · DSA · 2027-01-01</div>
+<div style="margin-top:6px;">DSA 是「資料結構與演算法」：資料怎麼擺放，以及解決問題的步驟。這週學了兩件事：<b>有先後關係的工作怎麼排</b>，以及<b>怎麼找最短的路</b>。</div>
+<div style="margin-top:6px;">先自己想、說出口或寫下來，再看信末解答。想不起來沒關係，「努力回想」本身就在幫助記憶。第 1～5 題兩位都能答，第 6～8 題有程式碼，適合工程師。</div>
 </div>
 
-<p>這週的主角是<b>圖</b>（graph：用「點」和「邊」表示事物之間的關係），最後跨進了「排先後順序」。請先<b>遮住解答、自己想過一遍</b>，想不起來也沒關係，努力回想的過程本身就在加深記憶。</p>
-
-<div style="background:#fafafa;border:1px solid #eee;border-radius:10px;padding:14px 18px;margin-bottom:20px;">
-<div style="font-weight:bold;color:#b04b9b;margin-bottom:6px;">🔤 先暖身：名詞小抄</div>
-<ul style="margin:0;padding-left:20px;">
-<li><b>點／邊</b>：點是事物（城市、課程），邊是兩個事物之間的連線（道路、先修關係）。點也叫節點。</li>
-<li><b>有向圖</b>：邊有方向的圖，像單行道。</li>
-<li><b>權重</b>：邊上的數字，例如距離、時間、費用。</li>
-<li><b>環</b>：沿著邊走，能繞回原點的一圈。</li>
-<li><b>DAG</b>（Directed Acyclic Graph）：沒有環的有向圖。</li>
-<li><b>演算法</b>：解決問題的一套明確步驟。</li>
-<li><b>BFS</b>（廣度優先搜尋）：一層一層往外找。<b>DFS</b>（深度優先搜尋）：一條路走到底，再退回來換路。</li>
-<li><b>Dijkstra、Bellman-Ford、Floyd-Warshall、Kruskal</b>：四種圖演算法，都以人名命名。</li>
-<li><b>拓撲排序</b>（Topological Sort）：本週最後開始的新主題，和「依賴關係」（某件事要等另一件事先完成）有關。</li>
-<li><b>O( )</b>：描述資料變大時，工作量成長有多快的記號。V 代表點的數量，E 代表邊的數量。</li>
-<li><b>LeetCode</b>：線上程式練習題網站。</li>
-</ul>
+<div style="background:#ffffff;border:1px solid #d8eadd;border-radius:12px;padding:14px 16px;margin-bottom:16px;">
+<div style="font-weight:700;color:#1e9e57;margin-bottom:6px;">先認得這幾個詞</div>
+<div>・<b>圖（graph）</b>：一堆點加上點之間的連線。點叫<b>節點</b>，線叫<b>邊</b>；線有方向的叫<b>有向圖</b>。</div>
+<div>・<b>依賴</b>：B 要等 A 做完才能開始，就說 B 依賴 A。畫成圖是 A → B。</div>
+<div>・<b>環</b>：沿著箭頭走，最後繞回起點。</div>
+<div>・<b>演算法</b>：解決問題的一套固定步驟。</div>
 </div>
 
-<div style="font-size:18px;font-weight:bold;color:#b04b9b;margin:8px 0 10px;">🧩 概念與應用題（兩位都來）</div>
+<div style="font-size:18px;font-weight:700;color:#1e9e57;margin:18px 0 10px;">🧠 回想題</div>
 
-<div style="background:#f9edf6;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
-<b>Q1. 外送路線</b><br>
-外送平台想知道從店家到各個路口最快要幾分鐘。<br>
-(a) 如果每段路花的時間都一樣，用哪種做法就夠了？<br>
-(b) 如果每段路花的時間不同（但都不是負的），該換哪一個？
+<div style="background:#ecf7ef;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">第 1 題 · 概念</div>
+<div><b>拓撲排序（Topological Sort）</b>是用來解決哪一類問題的？舉一個工作或生活中的例子。如果「A 等 B、B 等 C、C 又等 A」，會發生什麼事？</div>
 </div>
 
-<div style="background:#f9edf6;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
-<b>Q2. 鋪網路線</b><br>
-公司要用網路線把好幾棟大樓全部連通（可以經由別棟轉接），希望<b>線的總長度最短</b>。<br>
-(a) 這是哪一類問題？用哪個演算法？<br>
-(b) 鋪好之後，任兩棟之間走的一定是最短路線嗎？
+<div style="background:#ecf7ef;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">第 2 題 · 概念</div>
+<div>從甲地到丙地：直達車票 10 元；先到乙地（2 元）再到丙地（3 元）也可以。<br>
+<b>BFS（廣度優先搜尋）</b>是從起點由近到遠、一圈一圈往外找的方法。用它會選哪條路？如果要找最便宜的路，該改用什麼？為什麼？</div>
 </div>
 
-<div style="background:#f9edf6;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
-<b>Q3. 上線任務排程</b><br>
-一批工作彼此有先後限制，例如「設計完才能開發，開發完才能測試」。<br>
-(a) 要排出可行的執行順序，用什麼方法？答案只會有一種嗎？<br>
-(b) 如果有人寫成「A 要等 B、B 要等 C、C 要等 A」，會發生什麼事？
+<div style="background:#ecf7ef;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">第 3 題 · 概念與應用</div>
+<div>五件事，每件都花 1 天，人手無限多：<br>
+「訂需求」做完，才能做「畫面設計」和「資料庫設計」；這兩件都做完才能「寫程式」；寫完才能「測試」。<br>
+最少要幾天？你是用什麼方法看出來的？</div>
 </div>
 
-<div style="background:#f9edf6;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
-<b>Q4. 有回饋金的路線</b><br>
-有些路段走了反而<b>拿回錢</b>（費用是負數）。<br>
-(a) 這時找最省路線，還能用 Dijkstra 嗎？該用誰？<br>
-(b) 如果繞某一圈，總費用是負的（稱為<b>負環</b>），「最省費用」會變成怎樣？
+<div style="background:#ecf7ef;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">第 4 題 · 概念與應用</div>
+<div>人手一樣無限多，但每件事天數不同：「需求」2 天；做完後「畫面」3 天與「後端」（系統背後處理資料的部分）6 天同時進行；兩者都完成後「上線」1 天。<br>
+最短總工期是幾天？如果只能把一件事縮短 1 天，把「畫面」縮短有用嗎？</div>
 </div>
 
-<div style="background:#f9edf6;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
-<b>Q5. 全部算好的距離表</b><br>
-(a) Floyd-Warshall 適合回答什麼樣的問題？<br>
-(b) 點從 100 個變成 10,000 個（100 倍），工作量大約變成幾倍？這代表什麼？
+<div style="background:#ecf7ef;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">第 5 題 · 概念與應用</div>
+<div><b>Dijkstra</b> 是在「每條邊代價不同」的圖上找最低代價路線的演算法。<br>
+(a) 如果某些路段是「走了反而倒貼你錢」（代價是負數），還能用嗎？<br>
+(b) 它有兩種寫法：「樸素版」每次把所有點掃一遍找最小；「優先佇列版」用一個會自動把最小值排到最前面的容器。什麼樣的圖反而該選樸素版？</div>
 </div>
 
-<div style="font-size:18px;font-weight:bold;color:#b04b9b;margin:22px 0 10px;">💻 實作與複雜度題（工程師挑戰）</div>
-
-<div style="background:#f9edf6;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
-<b>Q6. 追蹤暴力版拓撲排序</b><br>
-LeetCode 題目 Course Schedule（課程排程）：有 4 門課 0～3，<code>prerequisites = [[1,0],[2,0],[3,1],[3,2]]</code>（prerequisites 是先修清單，<code>[a,b]</code> 表示要先修 b 才能修 a）。<br>
-做法：每一輪拿走所有「沒有未完成先修」的課。<br>
-(a) 每一輪拿走哪些課？<br>
-(b) 再加上一條 <code>[0,3]</code> 會怎樣？<br>
-(c) 這個暴力做法最壞情況的時間複雜度（時間工作量的成長速度）是多少？為什麼？
+<div style="background:#ecf7ef;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">第 6 題 · 實作追蹤</div>
+<div><b>Kahn 演算法</b>是做拓撲排序的一種方法，靠<b>入度</b>（指向某節點的邊數，也就是它還在等幾個前置）運作。<br>
+節點是 0～4，邊是 0→2、1→2、2→3、3→4、4→2。<br>
+跑完後處理了幾個節點？結論是什麼？另外，為什麼它的時間是 <b>O(V+E)</b>？（O 表示執行時間隨資料量成長的趨勢；V 是節點數，E 是邊數。）</div>
 </div>
 
-<div style="background:#f9edf6;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
-<b>Q7. 回溯（走過去、試完、撤銷後換下一條路）</b><br>
-列出從點 0 到最後一點的所有路徑。<code>graph[u]</code> 是從 u 出發可直接到達的點，<code>path</code> 是目前走過的路，<code>res</code> 收集答案。
-<pre style="background:#fff;border-radius:8px;padding:12px;font-size:14px;line-height:1.6;overflow-x:auto;">void dfs(int u, List&lt;Integer&gt; path) {
-    if (u == graph.length - 1) {
-        res.add(new ArrayList&lt;&gt;(path));
-        return;
+<div style="background:#ecf7ef;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">第 7 題 · 實作細節</div>
+<div>下面是 BFS 的片段。<b>queue（佇列）</b>是先進先出的排隊容器，<code>seen</code> 記錄哪些點看過了。</div>
+<pre style="background:#ffffff;border-radius:8px;padding:10px;font-size:14px;line-height:1.5;overflow-x:auto;white-space:pre;">while (!queue.isEmpty()) {
+    int u = queue.poll();
+    seen[u] = true;               // 取出時才標記
+    for (int v : graph.get(u)) {
+        if (!seen[v]) queue.offer(v);
     }
-    for (int v : graph[u]) {
-        path.add(v);
-        dfs(v, path);
-        path.remove(path.size() - 1);
+}</pre>
+<div>「取出時才標記」會出什麼問題？該怎麼改？</div>
+</div>
+
+<div style="background:#ecf7ef;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">第 8 題 · 實作與複雜度</div>
+<pre style="background:#ffffff;border-radius:8px;padding:10px;font-size:14px;line-height:1.5;overflow-x:auto;white-space:pre;">// pq 裡放 {目前代價, 節點}，代價小的先出來
+while (!pq.isEmpty()) {
+    int[] cur = pq.poll();
+    int d = cur[0], u = cur[1];
+    if (d &gt; dist[u]) continue;
+    for (int[] e : graph.get(u)) {
+        int v = e[0], w = e[1];
+        if (dist[u] + w &lt; dist[v]) {
+            dist[v] = dist[u] + w;
+            pq.offer(new int[]{dist[v], v});
+        }
     }
-}
-// 呼叫前：path.add(0); dfs(0, path);</pre>
-輸入 <code>graph = [[1,2],[3],[3],[]]</code>。<br>
-(a) <code>res</code> 的結果是什麼？<br>
-(b) 若改成 <code>res.add(path)</code>，結果變成什麼？<br>
-(c) 為什麼這題不需要 <code>visited</code>（記錄哪些點走過的清單）？
+}</pre>
+<div>邊是 A→B(4)、A→C(1)、C→B(2)、B→D(5)，從 A 出發（括號內是代價）。<br>
+(a) 依序取出哪些資料？哪一筆會被跳過？<br>
+(b) 時間為什麼是 O((V+E) log V)？</div>
 </div>
 
-<div style="background:#f9edf6;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
-<b>Q8. 限制轉機次數的最便宜機票</b><br>
-航班：0→1 票價 100、1→2 票價 100、0→2 票價 500。要從 0 飛到 2。<br>
-<b>鬆弛</b>的意思是：如果「經由這條邊走過去」比目前紀錄更便宜，就更新紀錄。<code>dist</code> 陣列記錄起點到每個點目前最低的費用。<br>
-(a) 最多轉機 0 次和 1 次，答案各是多少？<br>
-(b) 用 Bellman-Ford 時，為什麼每一輪要先複製舊的 <code>dist</code>？不複製的話，這個例子會錯在哪？<br>
-(c) 最多轉機 K 次時，時間複雜度是多少？
+<div style="text-align:center;color:#1e9e57;font-weight:700;margin:28px 0 14px;">—— 解答 ——</div>
+
+<div style="background:#ffffff;border:1px solid #d8eadd;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<b style="color:#1e9e57;">第 1 題</b><br>
+用來排出「有依賴關係的工作」的執行順序，讓每件事都排在它的前置之後。例如選課的先修順序、軟體套件的安裝順序、專案任務排程。<br>
+A、B、C 互相等就是<b>環</b>：沒有任何一件能先開始，排不出順序。這通常代表需求或設定本身有問題，要先拆掉環。
 </div>
 
-<div style="text-align:center;font-weight:bold;color:#b04b9b;margin:40px 0 18px;border-top:2px dashed #c56bb0;padding-top:18px;">—— 解答 ——</div>
-
-<div style="border-left:4px solid #c56bb0;padding:4px 14px;margin-bottom:14px;">
-<b style="color:#b04b9b;">A1.</b> (a) <b>BFS</b>。每段成本相同時，先被走到的那一層就是最短的。<br>
-(b) <b>Dijkstra</b>。把 BFS 的佇列（排隊，先到先處理）換成<b>優先佇列</b>（目前距離最小的先處理）。時間 O(E log V)。log 是「對數」，代表成長非常緩慢。
+<div style="background:#ffffff;border:1px solid #d8eadd;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<b style="color:#1e9e57;">第 2 題</b><br>
+BFS 會選直達（1 步，10 元），因為它找的是<b>步數最少</b>。要最便宜得用 <b>Dijkstra</b>，會選經過乙地的路（2 步，5 元）。<br>
+記法：每段代價都一樣，用 BFS；代價不一樣（這叫<b>加權圖</b>，「權重」就是每條邊的代價）且沒有負數，用 Dijkstra。
 </div>
 
-<div style="border-left:4px solid #c56bb0;padding:4px 14px;margin-bottom:14px;">
-<b style="color:#b04b9b;">A2.</b> (a) <b>最小生成樹</b>：用總成本最低的一組邊把所有點連通。用 <b>Kruskal</b>，把邊由短到長一條條挑，會形成環的就跳過，挑滿 V−1 條為止。判斷會不會成環靠<b>並查集</b>（快速查出兩個點是否已在同一群的結構）。<br>
-(b) <b>不一定</b>。它只保證「整體總長」最小，不保證「某兩點之間」最短。
+<div style="background:#ffffff;border:1px solid #d8eadd;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<b style="color:#1e9e57;">第 3 題</b><br>
+<b>4 天</b>。用<b>分層</b>的看法：每一層是「現在可以同時開工的事」。<br>
+第 1 天：訂需求 → 第 2 天：畫面設計＋資料庫設計 → 第 3 天：寫程式 → 第 4 天：測試。<br>
+層數等於最長那條依賴鏈上的工作數。這個算法的前提是人手無限、每件事耗時相同。
 </div>
 
-<div style="border-left:4px solid #c56bb0;padding:4px 14px;margin-bottom:14px;">
-<b style="color:#b04b9b;">A3.</b> (a) <b>拓撲排序</b>：讓每條依賴都由前面指向後面。答案<b>可能不只一種</b>，彼此沒有限制的工作可以互換順序。<br>
-(b) 這是一個環，三件事都在等別人，<b>排不出任何順序</b>。只有 DAG 排得出來。
+<div style="background:#ffffff;border:1px solid #d8eadd;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<b style="color:#1e9e57;">第 4 題</b><br>
+<b>9 天</b>。每件事的完成時間 = 前置中最晚完成的時間 + 自己的天數：需求 2，畫面 5，後端 8，上線 8 + 1 = 9。<br>
+縮短「畫面」<b>沒有用</b>，因為上線還是得等後端。決定總工期的那條最長路線（需求 → 後端 → 上線）叫<b>關鍵路徑</b>，縮短它上面的工作才可能提早完工。
 </div>
 
-<div style="border-left:4px solid #c56bb0;padding:4px 14px;margin-bottom:14px;">
-<b style="color:#b04b9b;">A4.</b> (a) <b>不能</b>。Dijkstra 認定「取出的當下距離就是定案」，但負的邊可能讓之後繞路反而更便宜，答案就會錯。改用 <b>Bellman-Ford</b>：把所有邊鬆弛（有更便宜的走法就更新紀錄）V−1 輪。<br>
-(b) 每多繞一圈就更便宜，可以無限繞下去，所以<b>沒有最省費用</b>（前提是這個環從起點走得到、又能通往目的地）。Bellman-Ford 的第 V 輪如果還能更新，就代表從起點走得到某個負環。
+<div style="background:#ffffff;border:1px solid #d8eadd;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<b style="color:#1e9e57;">第 5 題</b><br>
+(a) <b>不能</b>，可能算出錯的答案。Dijkstra 會把目前代價最小的點<b>定案</b>（認定不會再變更低）；一旦有負數，之後可能繞出更便宜的路，定案就錯了。<br>
+(b) <b>稠密圖</b>，也就是邊很多、幾乎每兩點都相連（E 接近 V²）。此時樸素版是 O(V²)，佇列版約 O(V² log V)，反而較慢。邊很少的<b>稀疏圖</b>則用佇列版。
 </div>
 
-<div style="border-left:4px solid #c56bb0;padding:4px 14px;margin-bottom:14px;">
-<b style="color:#b04b9b;">A5.</b> (a) <b>任兩點之間</b>的最短距離，一次全部算好，之後直接查表。可以處理負權重（但不能有負環）。<br>
-(b) 時間是 O(V³)，100 倍的點會讓工作量變成 100³ ＝ <b>一百萬倍</b>；距離表本身是 O(V²)，會變成一萬倍大。所以它只適合點數少的圖。<br>
-<span style="font-size:14px;color:#666;">實作重點：中繼點 k 的迴圈必須在最外層；代表「無限遠」的 INF 要選相加也不會溢位（超過數字型別上限而算錯）的值。</span>
+<div style="background:#ffffff;border:1px solid #d8eadd;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<b style="color:#1e9e57;">第 6 題</b><br>
+起始入度：節點 0、1 是 0；節點 2 是 3；節點 3、4 各是 1。<br>
+0 和 1 進佇列，處理完後節點 2 的入度降到 1，佇列就空了。<b>只處理了 2 個，少於 5 個，代表有環</b>（2→3→4→2）。<br>
+O(V+E) 的原因：每個節點最多進出佇列一次（V），每條邊最多被拿來減一次入度（E）。
 </div>
 
-<div style="border-left:4px solid #c56bb0;padding:4px 14px;margin-bottom:14px;">
-<b style="color:#b04b9b;">A6.</b> (a) 第 1 輪拿 {0}，第 2 輪拿 {1, 2}，第 3 輪拿 {3}。所以 0,1,2,3 和 0,2,1,3 都是合法順序。<br>
-(b) <code>[0,3]</code> 表示修 0 之前要先修 3，於是形成環。第一輪就沒有任何課可拿，拿不光，代表<b>無法修完</b>。<br>
-(c) <b>O(V·(V+E))</b>。如果課程串成一條長鏈，每輪只能拿 1 門，需要 V 輪；每輪都重新檢查所有的課和先修關係，要 O(V+E)。
+<div style="background:#ffffff;border:1px solid #d8eadd;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<b style="color:#1e9e57;">第 7 題</b><br>
+一個點在被取出之前，仍算「沒看過」，所以可能被好幾個鄰居<b>重複放進佇列</b>。取出後又沒有檢查是否處理過，重複的資料會繼續往外擴散；圖一大，時間和記憶體就暴增，圖有環時仍會停，但不再保證 O(V+E)。<br>
+改法是<b>放進佇列時就標記</b>（起點也要在一開始標記）：
+<pre style="background:#ecf7ef;border-radius:8px;padding:10px;font-size:14px;line-height:1.5;overflow-x:auto;white-space:pre;">if (!seen[v]) {
+    seen[v] = true;
+    queue.offer(v);
+}</pre>
 </div>
 
-<div style="border-left:4px solid #c56bb0;padding:4px 14px;margin-bottom:14px;">
-<b style="color:#b04b9b;">A7.</b> (a) <code>[[0,1,3], [0,2,3]]</code><br>
-(b) <code>[[0], [0]]</code>。存進去的是<b>同一個清單</b>的兩個參照（指向同一份資料的位址），回溯撤銷完之後只剩起點 0。所以要存複製品。<br>
-(c) 這張圖是 DAG，沒有環，同一條路徑不可能繞回走過的點。<br>
-<span style="font-size:14px;color:#666;">整體時間最壞是 O(2ⁿ·n)，n 是點數：路徑數量可能指數成長（每多一個點就大約翻倍），每條複製要 O(n)。</span>
+<div style="background:#ffffff;border:1px solid #d8eadd;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+<b style="color:#1e9e57;">第 8 題</b><br>
+(a) 取出順序：(0,A) → (1,C) → (3,B) → (4,B) → (8,D)。<br>
+其中 <b>(4,B) 會被跳過</b>：B 已經找到代價 3 的路，這是過期資料。最後代價是 A=0、C=1、B=3、D=8。<br>
+「把 B 從 4 更新成 3」這個動作叫<b>鬆弛</b>：發現繞路更便宜就改掉紀錄。<br>
+(b) 每次成功鬆弛才放入一筆，所以佇列最多約 E+1 筆資料。每次放入或取出花 O(log)（資料量加倍，只多做大約一步）。log E 最多是 2 log V 的量級，因此可寫成 log V，整體上界是 O((V+E) log V)。
 </div>
 
-<div style="border-left:4px solid #c56bb0;padding:4px 14px;margin-bottom:14px;">
-<b style="color:#b04b9b;">A8.</b> (a) 轉機 0 次（只能搭 1 段）：<b>500</b>。轉機 1 次（最多 2 段）：<b>200</b>。<br>
-(b) 複製舊值是為了讓一輪最多只多走一段。若直接原地更新，且依 0→1、1→2、0→2 的順序處理：先得到 <code>dist[1]=100</code>，同一輪立刻又用它得到 <code>dist[2]=200</code>。轉機 0 次就會錯答成 200。<br>
-(c) 要跑 K+1 輪，每輪看所有邊並複製一次陣列，是 <b>O(K·(E+V))</b>；邊數不少於點數時，常簡寫成 O(K·E)。
-</div>
-
-<div style="background:#f9edf6;border-left:6px solid #c56bb0;border-radius:10px;padding:14px 18px;margin-top:24px;">
-<b style="color:#b04b9b;">🗺️ 一張圖主題的選工具地圖</b><br>
-先問：<b>什麼是點？什麼是邊？</b>再問你要什麼：
-<ul style="margin:6px 0;padding-left:20px;">
-<li>有沒有連通 → DFS／BFS 或並查集</li>
-<li>成本都一樣的最短路 → BFS</li>
-<li>非負權重的最短路 → Dijkstra</li>
-<li>有負權重 → Bellman-Ford</li>
-<li>任兩點距離 → Floyd-Warshall</li>
-<li>最省地全部連通 → Kruskal</li>
-<li>排先後順序 → 拓撲排序</li>
-</ul>
-小提醒：題目給二維陣列（表格狀的資料）時，先分清楚它是地圖般的格子，還是<b>鄰接矩陣</b>（記錄哪兩個點相連的表格），例如 LeetCode 的 Number of Provinces（省份數量）就是後者。<br>
-卡住的題目，隔兩三天再遮住解答答一次，記得會更牢。💪
+<div style="background:#ecf7ef;border-left:6px solid #4caf72;border-radius:10px;padding:14px 16px;margin-top:16px;">
+<b style="color:#1e9e57;">本週一句話帶走</b><br>
+有先後順序 → 拓撲排序；步數最少 → BFS；代價最低且沒有負數 → Dijkstra。<br>
+答錯的題目，兩三天後蓋住解答再答一次。新年快樂！🎉
 </div>
 
 </div>
