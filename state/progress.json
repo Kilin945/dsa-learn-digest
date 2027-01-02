@@ -1,7 +1,9 @@
 {
   "current_index": 23,
-  "step": 1,
-  "covered": [],
+  "step": 2,
+  "covered": [
+    "二分搜尋要求資料已排序，用閉區間 [i, j] 時固定搭配 while (i <= j)、i = m + 1、j = m - 1，中點寫成 i + (j - i) / 2 避免溢位，時間 O(log n)、空間 O(1)。"
+  ],
   "completed_topics": [
     {
       "topic": "Big-O 複雜度：怎麼估一段程式的快慢",
